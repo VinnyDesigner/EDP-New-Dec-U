@@ -1,0 +1,1057 @@
+/* ==========================================================================
+   Section 04 · Spatial Exploration — Immersive ArcGIS 3D Satellite Glass Stage
+   - Seamless emerald, teal & mineral-blue atmospheric continuity
+   - Floating frosted-glass controls inside the full-width map stage
+   - Strict Title Case, Arabic RTL, keyboard accessibility & reduced-motion
+   ========================================================================== */
+
+.spx {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  scroll-margin-top: 108px;
+  padding-block: clamp(88px, 8vw, 118px) clamp(76px, 7.5vw, 116px);
+}
+
+/* Softly feathered atmospheric wash: Deep Mineral Blue LEFT → Luminous Teal-Emerald RIGHT */
+.spx::before {
+  content: '';
+  position: absolute;
+  inset: -60px 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 68% at 14% 48%, rgba(12, 30, 88, 0.7) 0%, rgba(10, 26, 66, 0.36) 50%, transparent 82%),
+    radial-gradient(46% 62% at 50% 56%, rgba(16, 108, 118, 0.28) 0%, transparent 76%),
+    radial-gradient(54% 72% at 88% 50%, rgba(14, 118, 98, 0.46) 0%, rgba(10, 74, 70, 0.24) 50%, transparent 82%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+:root[data-theme='light'] .spx::before {
+  display: none;
+}
+
+.spx__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Centered Editorial Header ---------- */
+.spx__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  margin-bottom: 45px;
+}
+
+.spx__head-copy {
+  max-width: none;
+  margin-inline: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.spx__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(232, 248, 243, 0.94);
+  background: linear-gradient(135deg, rgba(16, 52, 60, 0.68) 0%, rgba(10, 32, 42, 0.76) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 255, 252, 0.24),
+    inset 0 0 0 1px rgba(146, 240, 224, 0.3),
+    0 8px 22px -10px rgba(4, 18, 22, 0.7);
+}
+
+.spx__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.35rem + 1.65vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--c-on-dark);
+}
+
+.spx__title-base {
+  background: linear-gradient(180deg, #ffffff 10%, #d4e8e2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spx__title-accent {
+  background: linear-gradient(100deg, #c6f5e3 0%, var(--c-mint-200) 35%, #5cc3ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[dir='rtl'] .spx__title {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.spx__lead {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-sans);
+  font-size: clamp(0.92rem, 0.88rem + 0.18vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--c-on-dark-2);
+}
+
+.spx__cta {
+  height: 44px;
+  padding-inline: 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ---------- Immersive Full-Width Satellite Map Stage ---------- */
+.spx__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, 70vh, 720px);
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 40%, #0b2630 0%, #06151c 65%, #040d12 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(214, 255, 248, 0.24),
+    inset 0 0 0 1px rgba(138, 228, 212, 0.2),
+    0 34px 80px -28px rgba(2, 12, 18, 0.88),
+    0 0 60px -24px rgba(32, 168, 148, 0.22);
+}
+
+.spx__stage.is-fullscreen {
+  border-radius: 0;
+  height: 100vh;
+}
+
+.spx__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Enrich satellite imagery clarity, coastal colour richness and visual depth */
+.spx__canvas canvas {
+  filter: contrast(1.07) saturate(1.16) brightness(0.97);
+}
+
+/* Register animatable CSS properties so the veil cutout glides in lockstep with the ring */
+@property --lx {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --ly {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+/* Interactive Optical Glass Lens (Zero background dimming, enhances clarity inside ring) */
+.spx__stage {
+  --lx: 50%;
+  --ly: 50%;
+  transition:
+    --lx 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+    --ly 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spx__stage.is-lens-tracking {
+  transition: none;
+}
+
+.spx__lens-ring {
+  position: absolute;
+  left: var(--lx);
+  top: var(--ly);
+  width: 236px;
+  height: 236px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+  -webkit-backdrop-filter: brightness(1.06) contrast(1.08) saturate(1.18);
+  backdrop-filter: brightness(1.06) contrast(1.08) saturate(1.18);
+  border: 1.5px solid rgba(232, 255, 250, 0.78);
+  background: radial-gradient(circle at 30% 26%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(132, 248, 224, 0.04) 36%,
+      transparent 70%);
+  box-shadow:
+    inset 0 1px 12px rgba(255, 255, 255, 0.24),
+    inset 0 -8px 20px rgba(8, 28, 38, 0.14),
+    0 0 0 6px rgba(132, 248, 224, 0.08),
+    0 0 32px rgba(108, 232, 212, 0.26);
+}
+
+.spx__lens-ring::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 250, 244, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spx__stage {
+    transition: none;
+  }
+}
+
+/* Hide default Esri focus outline & attribution chrome clutter while keeping canvas accessible */
+.spx__canvas .esri-view-surface--inset-outline:focus::after {
+  outline: 2px solid rgba(127, 224, 196, 0.75) !important;
+  outline-offset: -2px;
+}
+
+.spx__canvas .esri-attribution {
+  background: rgba(6, 20, 26, 0.56) !important;
+  color: rgba(210, 232, 228, 0.72) !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Perimeter atmospheric edge integration — keeps center imagery razor-sharp */
+.spx__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 24, 32, 0.34) 0%, transparent 15%, transparent 83%, rgba(5, 18, 26, 0.44) 100%),
+    radial-gradient(115% 105% at 50% 50%, transparent 68%, rgba(4, 16, 24, 0.42) 100%);
+  box-shadow: inset 0 0 0 1px rgba(164, 244, 232, 0.2);
+  border-radius: inherit;
+}
+
+/* Graceful WebGL / Offline Fallback */
+.spx__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 40%, rgba(16, 62, 68, 0.55), rgba(5, 17, 22, 0.92));
+}
+
+.spx__fallback-card {
+  max-width: 440px;
+  padding: 24px 26px;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(10, 32, 40, 0.78);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(146, 236, 220, 0.24);
+}
+
+.spx__fallback-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f0fbf8;
+  margin-bottom: 8px;
+}
+
+.spx__fallback-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(214, 236, 232, 0.8);
+}
+
+/* ---------- Shared Floating Glass Surface Tokens ---------- */
+.spx__search,
+.spx__ctrl-pill,
+.spx__rail,
+.spx__legend,
+.spx__popover,
+.spx__info {
+  background: linear-gradient(150deg,
+      rgba(12, 42, 52, 0.72) 0%,
+      rgba(7, 26, 36, 0.8) 55%,
+      rgba(6, 20, 30, 0.86) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(168, 242, 228, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 255, 252, 0.28),
+    inset 0 -1px 0 rgba(120, 220, 205, 0.08),
+    0 18px 42px -16px rgba(2, 10, 16, 0.84),
+    0 2px 10px -4px rgba(0, 0, 0, 0.45);
+}
+
+.spx__glyph {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(108, 229, 197, 0.26));
+}
+
+/* ---------- Top-Left Cluster: Search + Environmental Layers ---------- */
+.spx__top-left {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: calc(100% - 170px);
+}
+
+.spx__search-wrap {
+  position: relative;
+  width: clamp(230px, 26vw, 310px);
+}
+
+.spx__search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding-inline: 14px 10px;
+  border-radius: var(--r-pill);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.spx__search.is-focused,
+.spx__search:hover {
+  border-color: rgba(146, 240, 224, 0.42);
+  background: linear-gradient(155deg, rgba(12, 42, 50, 0.82) 0%, rgba(8, 27, 36, 0.88) 100%);
+}
+
+.spx__search-icon {
+  color: rgba(168, 230, 207, 0.86);
+  flex-shrink: 0;
+}
+
+.spx__search-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  font-size: 0.84rem;
+  color: #f2fbf8;
+  min-width: 0;
+}
+
+.spx__search-input::placeholder {
+  color: rgba(206, 230, 226, 0.64);
+}
+
+.spx__search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.spx__search-clear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: rgba(212, 238, 234, 0.78);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.spx__search-clear:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Search & Layer Popovers */
+.spx__popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-start: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.spx__search-drop {
+  width: min(350px, 84vw);
+  padding: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.spx__drop-group+.spx__drop-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(152, 238, 224, 0.12);
+}
+
+.spx__drop-label {
+  display: block;
+  padding: 4px 10px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(168, 230, 207, 0.78);
+}
+
+.spx__drop-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  text-align: start;
+  transition: background 0.18s ease;
+}
+
+.spx__drop-item:hover {
+  background: rgba(146, 240, 224, 0.12);
+}
+
+.spx__drop-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.spx__drop-dot--region {
+  background: transparent;
+  border: 1.5px solid #8bece0;
+}
+
+.spx__drop-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.spx__drop-title {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #f0faf7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spx__drop-sub {
+  font-size: 0.73rem;
+  color: rgba(196, 224, 220, 0.72);
+}
+
+/* Environmental Layers Multi-Select Pill & Dropdown */
+.spx__layers-wrap,
+.spx__basemap-wrap {
+  position: relative;
+}
+
+.spx__ctrl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #edf9f5;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+}
+
+.spx__ctrl-pill:hover,
+.spx__ctrl-pill.is-open {
+  border-color: rgba(146, 240, 224, 0.45);
+  background: linear-gradient(155deg, rgba(14, 48, 56, 0.84) 0%, rgba(9, 30, 40, 0.9) 100%);
+}
+
+.spx__count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 6px;
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #06221c;
+  background: linear-gradient(135deg, #b8f5df 0%, #58cdb0 100%);
+}
+
+.spx__chev {
+  color: rgba(196, 232, 224, 0.78);
+  transition: transform 0.24s ease;
+}
+
+.spx__chev.is-open {
+  transform: rotate(180deg);
+}
+
+.spx__layers-drop {
+  width: min(320px, 84vw);
+  padding: 12px;
+}
+
+.spx__layers-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
+  border-bottom: 1px solid rgba(152, 238, 224, 0.14);
+  margin-bottom: 8px;
+}
+
+.spx__layers-heading {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(226, 248, 242, 0.92);
+}
+
+.spx__layers-actions {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.spx__layers-actions button {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #7fe0c4;
+  transition: opacity 0.18s ease;
+}
+
+.spx__layers-actions button:hover {
+  opacity: 0.78;
+}
+
+.spx__layer-list {
+  display: grid;
+  gap: 4px;
+}
+
+.spx__layer-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 12px;
+  text-align: start;
+  transition: background 0.18s ease;
+}
+
+.spx__layer-row:hover {
+  background: rgba(146, 240, 224, 0.1);
+}
+
+.spx__layer-row.is-active {
+  background: rgba(146, 240, 224, 0.08);
+}
+
+.spx__swatch {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--sw-glow, rgba(108, 229, 197, 0.3));
+}
+
+.spx__swatch--point {
+  border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid rgba(242, 255, 252, 0.85);
+}
+
+.spx__swatch--polygon {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--sw) 36%, transparent);
+  border: 1.5px solid var(--sw);
+}
+
+.spx__swatch--boundary {
+  border-radius: 4px;
+  background: transparent;
+  border: 1.5px dashed var(--sw);
+}
+
+.spx__layer-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.spx__layer-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #f0faf7;
+}
+
+.spx__layer-sub {
+  font-size: 0.71rem;
+  color: rgba(196, 224, 220, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spx__toggle {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(168, 230, 207, 0.22);
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.spx__toggle span {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(230, 248, 244, 0.84);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+}
+
+.spx__toggle.is-on {
+  background: linear-gradient(135deg, #279d86 0%, #58cdb0 100%);
+  border-color: rgba(168, 245, 224, 0.6);
+}
+
+.spx__toggle.is-on span {
+  transform: translateX(14px);
+  background: #ffffff;
+}
+
+[dir='rtl'] .spx__toggle.is-on span {
+  transform: translateX(-14px);
+}
+
+/* ---------- Top-Right: Basemap Selector ---------- */
+.spx__top-right {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  z-index: 12;
+}
+
+.spx__basemap-drop {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: 176px;
+  padding: 6px;
+  display: grid;
+  gap: 3px;
+}
+
+.spx__bm-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(226, 246, 242, 0.88);
+  text-align: start;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.spx__bm-item:hover {
+  background: rgba(146, 240, 224, 0.12);
+  color: #ffffff;
+}
+
+.spx__bm-item.is-active {
+  background: rgba(127, 224, 196, 0.18);
+  color: #a8f0da;
+}
+
+.spx__bm-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.spx__bm-thumb--satellite {
+  background: linear-gradient(135deg, #1b5452 0%, #2c6d5c 48%, #9b8868 100%);
+}
+
+.spx__bm-thumb--hybrid {
+  background: linear-gradient(135deg, #164852 0%, #3a7c70 50%, #d2c29d 100%);
+}
+
+.spx__bm-thumb--dark-gray-vector {
+  background: linear-gradient(135deg, #0b1b22 0%, #1d323b 100%);
+}
+
+.spx__bm-thumb--oceans {
+  background: linear-gradient(135deg, #0f3b58 0%, #257a94 55%, #8ec7cf 100%);
+}
+
+/* ---------- Left Floating Glass Rail (Below Search & Layers): Zoom, Reset, Fullscreen ---------- */
+.spx__rail {
+  position: absolute;
+  top: 74px;
+  inset-inline-start: 18px;
+  z-index: 11;
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  border-radius: 16px;
+}
+
+.spx__rail-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: rgba(230, 248, 244, 0.9);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.spx__rail-btn:hover {
+  background: rgba(146, 240, 224, 0.16);
+  color: #ffffff;
+}
+
+.spx__rail-btn:active {
+  transform: scale(0.94);
+}
+
+.spx__rail-sep {
+  height: 1px;
+  margin: 3px 5px;
+  background: rgba(152, 238, 224, 0.16);
+}
+
+/* ---------- Bottom-Left: Dynamic Legend ---------- */
+.spx__legend {
+  position: absolute;
+  bottom: 18px;
+  inset-inline-start: 18px;
+  z-index: 10;
+  padding: 11px 14px;
+  border-radius: 16px;
+  max-width: min(360px, calc(100% - 36px));
+}
+
+.spx__legend-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.spx__legend-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ce5c5;
+  box-shadow: 0 0 10px rgba(108, 229, 197, 0.85);
+  animation: spxPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes spxPulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.spx__legend-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(218, 244, 238, 0.88);
+}
+
+.spx__legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+}
+
+.spx__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: rgba(232, 248, 244, 0.9);
+}
+
+.spx__legend-empty {
+  font-size: 0.76rem;
+  color: rgba(196, 224, 220, 0.65);
+}
+
+/* ---------- Bottom-Right: Compact Contextual Feature Panel ---------- */
+.spx__info {
+  position: absolute;
+  bottom: 18px;
+  inset-inline-end: 18px;
+  z-index: 18;
+  width: min(336px, calc(100% - 36px));
+  padding: 15px 16px 14px;
+  border-radius: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.spx__info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.spx__info-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding-inline: 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #eafaf5;
+  background: rgba(146, 240, 224, 0.12);
+  border: 1px solid rgba(146, 240, 224, 0.28);
+}
+
+.spx__info-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: rgba(214, 240, 236, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.spx__info-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.spx__info-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.spx__info-region {
+  font-size: 0.74rem;
+  color: rgba(176, 224, 214, 0.82);
+  margin-top: -4px;
+}
+
+.spx__info-desc {
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: rgba(224, 242, 238, 0.86);
+}
+
+.spx__info-extra {
+  display: grid;
+  gap: 8px;
+}
+
+.spx__info-attrs {
+  margin: 2px 0 0;
+  padding-block: 9px;
+  border-top: 1px solid rgba(152, 238, 224, 0.16);
+  border-bottom: 1px solid rgba(152, 238, 224, 0.16);
+  display: grid;
+  gap: 6px;
+}
+
+.spx__info-attr {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.74rem;
+}
+
+.spx__info-attr dt {
+  color: rgba(188, 220, 216, 0.74);
+  flex-shrink: 0;
+}
+
+.spx__info-attr dd {
+  margin: 0;
+  color: #f0fbf8;
+  font-weight: 500;
+  text-align: end;
+}
+
+.spx__info-status {
+  font-size: 0.71rem;
+  color: rgba(168, 230, 207, 0.78);
+}
+
+.spx__info-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.spx__info-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding-inline: 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(222, 246, 240, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(152, 238, 224, 0.2);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.spx__info-more:hover {
+  background: rgba(146, 240, 224, 0.14);
+  border-color: rgba(152, 238, 224, 0.4);
+}
+
+.spx__info-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 13px;
+  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #06241d;
+  background: linear-gradient(135deg, #c2f7e4 0%, #68d4b7 100%);
+  box-shadow: 0 8px 20px -8px rgba(84, 214, 182, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spx__info-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(84, 214, 182, 0.75);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .spx__legend-pulse {
+    animation: none !important;
+  }
+}
+
+/* ---------- Tablet & Mobile Responsive ---------- */
+@media (max-width: 960px) {
+  .spx__stage {
+    height: clamp(500px, 68vh, 620px);
+    border-radius: 22px;
+  }
+
+  .spx__top-left {
+    max-width: calc(100% - 140px);
+  }
+
+  .spx__search-wrap {
+    width: 220px;
+  }
+
+  .spx__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .spx__stage {
+    height: 540px;
+    border-radius: 20px;
+  }
+
+  .spx__top-left {
+    top: 12px;
+    inset-inline-start: 12px;
+    inset-inline-end: 12px;
+    max-width: none;
+    gap: 8px;
+  }
+
+  .spx__search-wrap {
+    width: 100%;
+  }
+
+  .spx__search {
+    height: 38px;
+  }
+
+  .spx__ctrl-pill {
+    height: 36px;
+    padding-inline: 11px;
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .spx__top-right {
+    top: 58px;
+    inset-inline-end: 12px;
+  }
+
+  .spx__rail {
+    top: 106px;
+    bottom: auto;
+    inset-inline-start: 12px;
+    inset-inline-end: auto;
+    transform: none;
+  }
+
+  .spx__legend {
+    bottom: 12px;
+    inset-inline-start: 12px;
+    padding: 9px 12px;
+  }
+
+  .spx__info {
+    bottom: 12px;
+    inset-inline-start: 12px;
+    inset-inline-end: 12px;
+    width: auto;
+  }
+}

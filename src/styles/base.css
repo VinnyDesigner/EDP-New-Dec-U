@@ -1,0 +1,631 @@
+/* ==========================================================================
+   Spatial Glassmorphism Material System (Vision Pro-inspired, EAD Identity)
+   1. Crystal Glass  — Featured visualizations & AI components
+   2. Frosted Glass  — Primary content cards & environmental statistics
+   3. Tinted Glass   — Nested cards, buttons, filters & secondary controls
+   ========================================================================== */
+:root {
+  /* 1. Crystal Glass — Harmonious EAD marine-teal transmission with crisp glass optics */
+  --glass-crystal-bg:
+    radial-gradient(110% 75% at 12% 0%, rgba(164, 246, 234, 0.12) 0%, rgba(22, 143, 131, 0.05) 38%, transparent 64%),
+    radial-gradient(96% 78% at 88% 100%, rgba(22, 143, 131, 0.20) 0%, rgba(12, 82, 96, 0.08) 48%, transparent 74%),
+    linear-gradient(150deg, rgba(14, 54, 66, 0.34) 0%, rgba(9, 36, 48, 0.42) 48%, rgba(6, 22, 34, 0.52) 100%);
+  --glass-crystal-blur: blur(22px) saturate(145%);
+  --glass-crystal-border-top: rgba(224, 252, 246, 0.36);
+  --glass-crystal-border-side: rgba(148, 236, 224, 0.16);
+  --glass-crystal-border-bottom: rgba(72, 224, 192, 0.26);
+  --glass-crystal-shadow:
+    inset 0 1px 0 rgba(236, 255, 250, 0.34),
+    inset 0 -1px 1.5px rgba(56, 218, 186, 0.20),
+    inset 0 14px 28px -20px rgba(196, 252, 242, 0.14),
+    0 28px 64px -26px rgba(2, 10, 18, 0.78),
+    0 10px 26px -14px rgba(4, 18, 28, 0.52);
+
+  /* 2. Frosted Glass — Balanced marine-emerald translucency for primary cards */
+  --glass-frosted-bg:
+    radial-gradient(110% 80% at 12% 0%, rgba(154, 244, 232, 0.10) 0%, rgba(22, 143, 131, 0.04) 40%, transparent 66%),
+    radial-gradient(92% 76% at 90% 100%, rgba(22, 143, 131, 0.18) 0%, rgba(10, 68, 82, 0.07) 50%, transparent 76%),
+    linear-gradient(154deg, rgba(12, 48, 60, 0.36) 0%, rgba(8, 32, 44, 0.46) 48%, rgba(5, 20, 32, 0.56) 100%);
+  --glass-frosted-blur: blur(24px) saturate(140%);
+  --glass-frosted-border-top: rgba(218, 250, 244, 0.32);
+  --glass-frosted-border-side: rgba(142, 232, 220, 0.15);
+  --glass-frosted-border-bottom: rgba(68, 218, 188, 0.24);
+  --glass-frosted-shadow:
+    inset 0 1px 0 rgba(232, 255, 248, 0.30),
+    inset 0 -1px 1.5px rgba(52, 214, 182, 0.18),
+    inset 0 12px 24px -20px rgba(186, 248, 238, 0.12),
+    0 24px 54px -24px rgba(2, 10, 18, 0.76),
+    0 8px 22px -12px rgba(4, 18, 28, 0.48);
+
+  /* 3. Tinted Glass — Sleek marine-teal glass for nested cards, inputs & controls */
+  --glass-tinted-bg:
+    radial-gradient(108% 88% at 16% 0%, rgba(158, 246, 234, 0.09) 0%, transparent 56%),
+    linear-gradient(156deg, rgba(14, 54, 66, 0.38) 0%, rgba(9, 36, 48, 0.48) 52%, rgba(6, 22, 34, 0.58) 100%);
+  --glass-tinted-blur: blur(18px) saturate(138%);
+  --glass-tinted-border-top: rgba(214, 248, 242, 0.28);
+  --glass-tinted-border-side: rgba(138, 228, 218, 0.14);
+  --glass-tinted-border-bottom: rgba(64, 212, 184, 0.22);
+  --glass-tinted-shadow:
+    inset 0 1px 0 rgba(228, 254, 248, 0.26),
+    inset 0 -1px 1px rgba(52, 210, 180, 0.16),
+    0 12px 28px -14px rgba(2, 10, 18, 0.66);
+
+  /* Static diagonal specular reflection overlay (crisp, restrained glass sheen) */
+  --glass-specular-static: linear-gradient(
+    126deg,
+    rgba(226, 255, 248, 0.09) 0%,
+    rgba(226, 255, 248, 0.03) 18%,
+    rgba(226, 255, 248, 0.008) 34%,
+    transparent 48%,
+    rgba(22, 143, 131, 0.04) 78%,
+    rgba(64, 222, 188, 0.08) 100%
+  );
+}
+
+/* ==========================================================================
+   Base — reset, typography roles, utilities
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  background: var(--c-obsidian);
+}
+
+:root[data-motion='reduced'] html,
+:root[data-motion='reduced'] {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-on-dark);
+  background: var(--c-deep-forest);
+  font-feature-settings: 'cv11', 'ss01';
+  overflow-x: hidden;
+}
+
+:lang(ar) body,
+[lang='ar'] {
+  font-family: var(--font-arabic);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-xs);
+}
+
+.on-light :focus-visible {
+  box-shadow: var(--focus-ring-light);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--c-mint-200);
+  color: var(--c-forest-900);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  transition: top var(--d-quick) var(--ease-settle);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---------- Typography roles ---------- */
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-display);
+  font-weight: 500;
+}
+
+.t-h1,
+.t-h2,
+.t-h3,
+.t-h4 {
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
+}
+
+.t-h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: var(--tr-display);
+  font-weight: 500;
+}
+
+.t-h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: var(--tr-heading);
+  font-weight: 500;
+}
+
+.t-h3 {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.t-h4 {
+  font-size: var(--fs-h4);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.t-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+.t-small {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+}
+
+.t-meta {
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  letter-spacing: var(--tr-meta);
+  font-feature-settings: 'tnum', 'cv11';
+  font-weight: 500;
+}
+
+.t-num {
+  font-feature-settings: 'tnum', 'lnum';
+}
+
+.t-serif-accent {
+  font-style: italic;
+  font-weight: 300;
+}
+
+[dir='rtl'] .t-display,
+[dir='rtl'] .t-h1,
+[dir='rtl'] .t-h2,
+[dir='rtl'] .t-h3,
+[dir='rtl'] .t-h4 {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+[dir='rtl'] .t-display {
+  line-height: 1.2;
+}
+
+[dir='rtl'] .t-meta {
+  letter-spacing: 0;
+}
+
+[dir='rtl'] body,
+[dir='rtl'] .t-lead {
+  line-height: 1.8;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.on-dark {
+  color: var(--c-on-dark);
+}
+
+.on-light {
+  color: var(--c-ink);
+}
+
+/* Editorial section marker: index + coordinate hairline */
+.marker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--tr-meta);
+  font-weight: 500;
+  font-feature-settings: 'tnum';
+}
+
+.marker__index {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.marker__rule {
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.on-dark .marker {
+  color: var(--c-mint-200);
+}
+
+.on-light .marker {
+  color: var(--c-teal-600);
+}
+
+.marker__coord {
+  opacity: 0.7;
+}
+
+/* Illustrative data label — mandatory on prototype data */
+.illustrative {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  padding: 3px 8px 3px 7px;
+  border-radius: var(--r-pill);
+  border: 1px dashed currentColor;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.illustrative::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.on-dark .illustrative {
+  color: var(--c-sand-300);
+}
+
+.on-light .illustrative {
+  color: #7a5a1c;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--c-mint-200);
+  --btn-fg: var(--c-forest-900);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  transition: transform var(--d-quick) var(--ease-press), background var(--d-base) var(--ease-settle),
+    box-shadow var(--d-base) var(--ease-settle);
+  isolation: isolate;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--d-base) var(--ease-settle);
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  box-shadow: inset 0 0 0 1px var(--line-dark-strong);
+}
+
+.on-light .btn--ghost {
+  box-shadow: inset 0 0 0 1px var(--line-light-strong);
+}
+
+.btn--ink {
+  --btn-bg: var(--c-forest-900);
+  --btn-fg: var(--c-natural);
+}
+
+.btn--sm {
+  height: 38px;
+  padding-inline: 16px;
+  font-size: 14px;
+}
+
+.btn__arrow {
+  transition: transform var(--d-base) var(--ease-settle);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+[dir='rtl'] .btn__arrow {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .btn:hover .btn__arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
+/* Text link with growing underline */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size var(--d-base) var(--ease-settle);
+  padding-bottom: 2px;
+}
+
+[dir='rtl'] .link {
+  background-position: 100% 100%;
+}
+
+.link:hover {
+  background-size: 100% 1px;
+}
+
+/* ---------- Chips / filters ---------- */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--d-quick) var(--ease-settle), background var(--d-quick);
+}
+
+.on-dark .chip {
+  color: var(--c-on-dark-2);
+  box-shadow: inset 0 0 0 1px var(--line-dark);
+}
+
+.on-dark .chip:hover {
+  color: var(--c-on-dark);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.on-dark .chip[aria-pressed='true'] {
+  color: var(--c-forest-900);
+  background: var(--c-mint-200);
+  box-shadow: none;
+}
+
+.on-light .chip {
+  color: var(--c-ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-light-strong);
+}
+
+.on-light .chip:hover {
+  color: var(--c-ink);
+  background: rgba(12, 26, 23, 0.04);
+}
+
+.on-light .chip[aria-pressed='true'] {
+  color: var(--c-natural);
+  background: var(--c-forest-900);
+  box-shadow: none;
+}
+
+.chip__count {
+  opacity: 0.6;
+  font-feature-settings: 'tnum';
+}
+
+/* ---------- Continuous Atmospheric Background System ----------
+   Unified, slightly brighter Emerald Green + Cyan-Teal + Deep Royal/Indigo Blue
+   flowing seamlessly across Hero, Environmental Data Explorer & lower sections. */
+.atmos-page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg,
+      #081d18 0%,
+      #06171e 8%,
+      #071a28 16%,
+      #092030 25%,
+      #0a2834 36%,
+      #07192b 50%,
+      #092830 65%,
+      #061526 79%,
+      #08242a 91%,
+      #040c16 100%);
+}
+
+.atmos-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    /* Top canopy & Hero: luminous emerald-green left + #168F83 teal center + deep indigo-blue right */
+    radial-gradient(66% 9% at 18% 2.5%, rgba(24, 134, 102, 0.44) 0%, rgba(12, 80, 68, 0.24) 46%, transparent 78%),
+    radial-gradient(56% 10% at 54% 7.5%, rgba(22, 143, 131, 0.36) 0%, rgba(22, 143, 131, 0.16) 50%, transparent 80%),
+    radial-gradient(62% 13% at 90% 6.5%, rgba(26, 34, 114, 0.56) 0%, rgba(16, 22, 80, 0.34) 52%, transparent 82%),
+    /* Seamless diagonal Hero → Section 2 crossover */
+    radial-gradient(50% 13% at 52% 15.5%, rgba(22, 143, 131, 0.32) 0%, rgba(10, 72, 88, 0.14) 52%, transparent 80%),
+    radial-gradient(56% 16% at 84% 16.5%, rgba(14, 106, 94, 0.52) 0%, rgba(10, 80, 74, 0.3) 50%, transparent 80%),
+    /* Organic obsidian-black depth pockets scattered asymmetrically in Section 2 */
+    radial-gradient(28% 12% at 22% 18.5%, rgba(2, 6, 12, 0.8) 0%, rgba(3, 8, 15, 0.42) 54%, transparent 82%),
+    radial-gradient(24% 12% at 93% 21%, rgba(2, 6, 12, 0.74) 0%, rgba(3, 8, 15, 0.34) 52%, transparent 80%),
+    radial-gradient(30% 13% at 32% 33.5%, rgba(2, 6, 12, 0.82) 0%, rgba(3, 8, 15, 0.42) 52%, transparent 82%),
+    /* Environmental Data Explorer (Section 02: 16%–29%) — Dark Blue/Blue LEFT → Cyan CENTER → Green RIGHT */
+    radial-gradient(34% 16% at 8% 22%, rgba(10, 15, 62, 0.84) 0%, rgba(8, 12, 48, 0.54) 54%, transparent 84%),
+    radial-gradient(30% 15% at 24% 24%, rgba(18, 54, 116, 0.48) 0%, rgba(12, 36, 88, 0.26) 54%, transparent 82%),
+    radial-gradient(28% 14% at 44% 23%, rgba(18, 124, 140, 0.36) 0%, rgba(12, 88, 106, 0.18) 52%, transparent 80%),
+    radial-gradient(62% 18% at 72% 22%, rgba(14, 108, 94, 0.54) 0%, rgba(10, 80, 72, 0.3) 52%, transparent 82%),
+    radial-gradient(58% 17% at 90% 25.5%, rgba(14, 102, 88, 0.58) 0%, rgba(10, 74, 68, 0.32) 54%, transparent 84%),
+    /* State of Abu Dhabi's Environment (Section 03: 32%–46%) — Reversed: Green LEFT → Cyan CENTER → Dark Blue RIGHT */
+    radial-gradient(58% 18% at 14% 36%, rgba(16, 116, 98, 0.56) 0%, rgba(10, 80, 72, 0.32) 52%, transparent 82%),
+    radial-gradient(50% 16% at 32% 41%, rgba(18, 122, 104, 0.46) 0%, rgba(12, 78, 74, 0.24) 52%, transparent 80%),
+    radial-gradient(32% 15% at 54% 38.5%, rgba(18, 122, 138, 0.34) 0%, rgba(12, 82, 102, 0.16) 52%, transparent 80%),
+    radial-gradient(46% 18% at 88% 37.5%, rgba(12, 18, 72, 0.8) 0%, rgba(10, 16, 58, 0.48) 54%, transparent 84%),
+    radial-gradient(40% 16% at 76% 43%, rgba(18, 52, 114, 0.5) 0%, rgba(12, 34, 84, 0.26) 54%, transparent 82%),
+    /* Spatial & Insights: organic cyan-blue, indigo-blue & emerald green depth */
+    radial-gradient(68% 20% at 18% 54%, rgba(20, 114, 94, 0.32) 0%, rgba(12, 54, 70, 0.2) 50%, transparent 76%),
+    radial-gradient(58% 18% at 50% 60%, rgba(34, 42, 134, 0.36) 0%, rgba(14, 42, 86, 0.2) 52%, transparent 78%),
+    radial-gradient(74% 24% at 24% 71%, rgba(24, 134, 122, 0.32) 0%, rgba(14, 72, 98, 0.22) 46%, transparent 76%),
+    radial-gradient(70% 20% at 82% 79%, rgba(32, 46, 134, 0.42) 0%, rgba(10, 38, 72, 0.24) 48%, transparent 76%),
+    /* Updates & Footer: deep emerald & cyan-teal blending into midnight indigo */
+    radial-gradient(76% 22% at 26% 90%, rgba(22, 118, 98, 0.34) 0%, rgba(14, 72, 88, 0.22) 48%, transparent 76%),
+    radial-gradient(65% 18% at 84% 96%, rgba(14, 22, 64, 0.65) 0%, transparent 74%);
+}
+
+/* Extremely subtle, GPU-composited ambient drift (transform only) */
+.atmos-page__drift {
+  position: fixed;
+  inset: -14%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  background:
+    radial-gradient(48% 44% at 68% 36%, rgba(22, 143, 131, 0.14) 0%, transparent 70%),
+    radial-gradient(45% 42% at 24% 72%, rgba(24, 132, 98, 0.1) 0%, transparent 72%),
+    radial-gradient(42% 38% at 18% 22%, rgba(14, 78, 114, 0.11) 0%, transparent 70%);
+  animation: atmos-drift 38s ease-in-out infinite alternate;
+}
+
+.atmos-page>main,
+.atmos-page>footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes atmos-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(-0.8%, 1.8%, 0) scale(1.01);
+  }
+}
+
+:root[data-motion='reduced'] .atmos-page__drift {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmos-page__drift {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

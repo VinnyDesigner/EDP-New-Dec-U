@@ -1,0 +1,1141 @@
+/* ==========================================================================
+   Section 03 · State of Abu Dhabi's Environment — Luminous Emerald Glass Bento
+   - Visually aligned with approved EAD Observatory reference
+   - Strict Title Case (zero text-transform: uppercase)
+   - Multi-layered frosted glassmorphism with emerald-teal rim illumination
+   - Continuous GPU-friendly animations (pauses off-screen & reduced-motion)
+   ========================================================================== */
+
+.obs {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  scroll-margin-top: 96px;
+  padding-block: clamp(64px, 6vw, 96px) clamp(72px, 6.8vw, 108px);
+}
+
+/* Pure Four-Tone Atmospheric Illumination (Zero Independent Background Photograph) */
+.obs::before {
+  content: '';
+  position: absolute;
+  inset: -60px 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 58% at 18% 46%, rgba(8, 102, 94, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 56% at 84% 54%, rgba(18, 61, 101, 0.42) 0%, transparent 74%),
+    radial-gradient(ellipse 46% 52% at 52% 78%, rgba(40, 89, 75, 0.24) 0%, transparent 72%);
+}
+
+.obs::after {
+  display: none;
+}
+
+:root[data-theme='light'] .obs::after {
+  display: none;
+}
+
+:root[data-theme='light'] .obs::before {
+  display: none;
+}
+
+.obs__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Asymmetrical Editorial Exhibition Header ---------- */
+.obs__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.obs__head-copy {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  justify-items: start;
+  text-align: start;
+  gap: 12px 32px;
+}
+
+.obs__eyebrow {
+  grid-column: 1 / -1;
+}
+
+.obs__head-copy .obs__lead {
+  justify-self: end;
+  text-align: end;
+  max-width: 440px;
+}
+
+@media (max-width: 960px) {
+  .obs__head-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .obs__head-copy .obs__lead {
+    justify-self: start;
+    text-align: start;
+    max-width: none;
+  }
+}
+
+.obs__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(232, 248, 243, 0.94);
+  background: linear-gradient(135deg, rgba(16, 52, 60, 0.68) 0%, rgba(10, 32, 42, 0.76) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 255, 252, 0.24),
+    inset 0 0 0 1px rgba(146, 240, 224, 0.3),
+    0 8px 22px -10px rgba(4, 18, 22, 0.7);
+}
+
+.obs__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.35rem + 1.65vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--c-on-dark);
+}
+
+.obs__title-base {
+  background: linear-gradient(180deg, #ffffff 10%, #d4e8e2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.obs__title-accent {
+  background: linear-gradient(100deg, #c6f5e3 0%, var(--c-mint-200) 35%, #5cc3ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[dir='rtl'] .obs__title,
+[dir='rtl'] .obs__tall-num,
+[dir='rtl'] .obs__giant-num {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.obs__lead {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--c-on-dark-2);
+}
+
+.obs__head-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 22px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #ebfaf5;
+  background: linear-gradient(145deg, rgba(12, 48, 56, 0.56) 0%, rgba(7, 26, 36, 0.72) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(94, 234, 212, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 255, 252, 0.24),
+    0 10px 26px -12px rgba(2, 14, 20, 0.78),
+    0 0 22px -10px rgba(79, 242, 168, 0.35);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.obs__head-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(110, 245, 200, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 255, 252, 0.34),
+    0 14px 32px -12px rgba(2, 14, 20, 0.85),
+    0 0 28px -8px rgba(79, 242, 168, 0.5);
+}
+
+/* ---------- 5-Tile Asymmetric 3-Column Bento Grid ---------- */
+.obs__bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.88fr) minmax(0, 1.38fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.obs__col-mid,
+.obs__col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* ---------- Shared Spatial Frosted Glass Card Shell ---------- */
+.obs__card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--glass-frosted-border-side);
+  border-top-color: var(--glass-frosted-border-top);
+  border-bottom-color: var(--glass-frosted-border-bottom);
+  box-shadow: var(--glass-frosted-shadow);
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.34s ease,
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Static diagonal specular reflection (clearly visible even in static screenshots) */
+.obs__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--glass-specular-static);
+}
+
+/* Permanent subtle diagonal glass reflection visible even in static frames */
+.obs__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(128deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.055) 18%,
+      transparent 38%,
+      transparent 82%,
+      rgba(132, 240, 214, 0.11) 100%);
+}
+
+/* Specular diagonal glass sheen sweeping smoothly on hover */
+.obs__card::after {
+  content: '';
+  position: absolute;
+  inset: -40% -70%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 49%,
+    rgba(114, 250, 212, 0.08) 54%,
+    transparent 64%
+  );
+  transform: translateX(-55%);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.obs__card:hover {
+  transform: translateY(-5px);
+  border-top-color: rgba(255, 255, 255, 0.56);
+  border-bottom-color: rgba(114, 248, 212, 0.44);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1.5px 2px rgba(98, 242, 206, 0.3),
+    inset 0 16px 32px -18px rgba(255, 255, 255, 0.24),
+    0 34px 68px -22px rgba(2, 10, 18, 0.84),
+    0 12px 32px -14px rgba(32, 174, 146, 0.26);
+}
+
+.obs__card:hover::after {
+  transform: translateX(55%);
+  opacity: 1;
+}
+
+.obs__card--tall:hover .obs__ring-wrap {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 26px rgba(79, 242, 168, 0.54));
+}
+
+.obs__card--stat:hover .obs__stat-badge {
+  transform: translateY(-2px) scale(1.06);
+  border-color: rgba(132, 250, 214, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 255, 252, 0.34),
+    0 12px 26px -8px rgba(79, 242, 168, 0.44);
+}
+
+/* Frosted Spatial Glass — Protected Areas & Environmental Alerts */
+.obs__card--matte {
+  background: var(--glass-frosted-bg);
+  -webkit-backdrop-filter: var(--glass-frosted-blur);
+  backdrop-filter: var(--glass-frosted-blur);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.obs__card--photo {
+  background: rgba(7, 27, 34, 0.45);
+}
+
+.obs__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.obs__photo--shore {
+  filter: saturate(1.16) contrast(1.04) brightness(0.95);
+}
+
+.obs__photo--mangroves {
+  filter: saturate(1.26) contrast(1.06) brightness(0.92);
+}
+
+.obs__photo--coast {
+  filter: saturate(1.18) contrast(1.04) brightness(0.9);
+  object-position: center 32%;
+}
+
+.obs__card--photo:hover .obs__photo {
+  transform: scale(1.03);
+}
+
+.obs__photo-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- Card Header Strip (Icon + Title + Chevron) ---------- */
+.obs__card-head {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.obs__card-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.obs__card-icon--mint {
+  color: #52f2ae;
+  filter: drop-shadow(0 0 10px rgba(79, 242, 168, 0.45));
+}
+
+.obs__card-icon--cyan {
+  color: #46e2ec;
+  filter: drop-shadow(0 0 10px rgba(70, 226, 236, 0.45));
+}
+
+.obs__card-heading {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f4fbf8;
+}
+
+.obs__kicker-chev {
+  color: rgba(196, 236, 228, 0.68);
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.obs__card:hover .obs__kicker-chev {
+  color: #74f5c8;
+  transform: translateX(2px);
+}
+
+[dir='rtl'] .obs__kicker-chev {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   COLUMN 1 — Tall Photo Card (Environmental Achievements)
+   ========================================================================== */
+.obs__card--tall {
+  min-height: 552px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.obs__photo-scrim--tall {
+  background:
+    linear-gradient(180deg, rgba(6, 26, 34, 0.56) 0%, rgba(6, 24, 30, 0.14) 30%, rgba(5, 22, 26, 0.46) 62%, rgba(4, 18, 22, 0.88) 100%);
+}
+
+/* Subtle drifting light ray across coastal water */
+.obs__lightray {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 34%, rgba(164, 255, 230, 0.1) 50%, transparent 66%);
+  animation: obsRayDrift 11s ease-in-out infinite alternate;
+}
+
+@keyframes obsRayDrift {
+  0% {
+    transform: translateX(-8%) rotate(-2deg);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translateX(8%) rotate(2deg);
+    opacity: 0.85;
+  }
+}
+
+.obs__tall-hero {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-block: 10px 8px;
+}
+
+.obs__ring-wrap {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 18px rgba(79, 242, 168, 0.34));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+.obs__ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.obs__arc-layer {
+  transform-origin: 100px 100px;
+}
+
+.obs__arc-layer--1 {
+  animation: obsArcSpinCW 18s linear infinite;
+}
+
+.obs__arc-layer--2 {
+  animation: obsArcSpinCCW 14s linear infinite;
+}
+
+.obs__arc-layer--3 {
+  animation: obsArcSpinCW 22s linear infinite;
+}
+
+.obs__arc-layer--4 {
+  animation: obsArcSpinCCW 11s linear infinite;
+}
+
+@keyframes obsArcSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes obsArcSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.obs__ring-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.obs__tall-num {
+  font-family: var(--font-display);
+  font-size: 2.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(4, 18, 22, 0.55);
+}
+
+.obs__ach-suf {
+  font-size: 0.68em;
+  font-weight: 700;
+}
+
+.obs__tall-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(4, 18, 22, 0.65);
+}
+
+.obs__tall-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: rgba(212, 240, 232, 0.84);
+}
+
+/* Single-line source citation at bottom of tall achievement card */
+.obs__tall-foot {
+  position: relative;
+  z-index: 3;
+  padding: 10px 14px;
+  border-radius: 13px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: rgba(206, 238, 232, 0.84);
+  background:
+    linear-gradient(142deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 44%,
+      rgba(6, 28, 38, 0.38) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.34);
+  border-bottom-color: rgba(126, 238, 212, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 24px -14px rgba(0, 8, 16, 0.68);
+}
+
+/* ==========================================================================
+   COLUMN 2 TOP — Protected Areas
+   ========================================================================== */
+.obs__col-mid>.obs__card--matte {
+  flex: 0 0 auto;
+  gap: 14px;
+}
+
+.obs__quote {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: rgba(218, 240, 236, 0.86);
+}
+
+/* Chunky Glowing Emerald Progress Segments (19 Reserves + Continuous Wave) */
+.obs__reserve-bars {
+  display: grid;
+  grid-template-columns: repeat(19, 1fr);
+  gap: 4px;
+  padding-block: 4px;
+}
+
+.obs__rbar {
+  height: 16px;
+  border-radius: 4px;
+  display: block;
+  transform-origin: center bottom;
+}
+
+.obs__rbar--lit {
+  background: linear-gradient(180deg, #6efab8 0%, #24c98e 100%);
+  box-shadow: 0 0 12px rgba(79, 242, 168, 0.42);
+  animation: obsBarWave 2.6s ease-in-out infinite;
+}
+
+.obs__rbar--dim {
+  background: linear-gradient(180deg, rgba(72, 178, 164, 0.44) 0%, rgba(42, 118, 118, 0.28) 100%);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  animation: obsBarDimWave 2.6s ease-in-out infinite;
+}
+
+@keyframes obsBarWave {
+
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scaleY(0.76);
+    box-shadow: 0 0 6px rgba(79, 242, 168, 0.22);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1.16);
+    box-shadow: 0 0 16px rgba(98, 250, 186, 0.72);
+  }
+}
+
+@keyframes obsBarDimWave {
+
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: scaleY(0.84);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.06);
+  }
+}
+
+.obs__matte-num {
+  color: #ffffff;
+  display: inline-block;
+  animation: obsNumGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes obsNumGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 6px rgba(79, 242, 168, 0.2);
+  }
+
+  50% {
+    text-shadow: 0 0 18px rgba(79, 242, 168, 0.65);
+  }
+}
+
+.obs__matte-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.obs__matte-strong {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.obs__matte-num {
+  color: #ffffff;
+}
+
+.obs__matte-label {
+  color: #74f5be;
+}
+
+.obs__matte-src {
+  font-size: 0.78rem;
+  color: rgba(132, 224, 212, 0.8);
+}
+
+/* ==========================================================================
+   COLUMN 2 BOTTOM — Vibrant Aerial Mangroves (50M+)
+   ========================================================================== */
+.obs__card--stat {
+  flex: 1 1 268px;
+  min-height: 268px;
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.obs__photo-scrim--stat {
+  background:
+    linear-gradient(210deg, rgba(6, 28, 30, 0.16) 0%, rgba(5, 24, 28, 0.44) 48%, rgba(4, 18, 24, 0.86) 100%);
+}
+
+.obs__stat-flare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 78% 26%, rgba(114, 250, 188, 0.18), transparent 58%);
+  animation: obsFlarePulse 11s ease-in-out infinite alternate;
+}
+
+@keyframes obsFlarePulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.obs__stat-badge {
+  position: relative;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #5cf5b2;
+  background: linear-gradient(145deg, rgba(14, 62, 58, 0.62) 0%, rgba(7, 34, 38, 0.78) 100%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(98, 242, 186, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 255, 246, 0.24),
+    0 10px 24px -10px rgba(2, 14, 18, 0.72);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.obs__growth-svg {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 76px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.obs__growth-pulse {
+  animation: obsGrowthPulse 4.2s linear infinite;
+}
+
+@keyframes obsGrowthPulse {
+  from {
+    stroke-dashoffset: 324;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.obs__stat-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.obs__giant-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 2.2rem + 1.4vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(3, 16, 20, 0.65);
+}
+
+.obs__stat-cap-title {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #f4fbf8;
+}
+
+.obs__stat-cap-sub {
+  font-size: 0.78rem;
+  color: rgba(202, 234, 226, 0.84);
+}
+
+/* ==========================================================================
+   COLUMN 3 TOP — Environmental Monitoring (Aerial Coast + 4 Glass Tiles)
+   ========================================================================== */
+.obs__card--monitor {
+  flex: 1 1 auto;
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 290px;
+}
+
+.obs__photo-scrim--monitor {
+  background:
+    linear-gradient(180deg, rgba(6, 26, 36, 0.46) 0%, rgba(6, 24, 34, 0.14) 38%, rgba(5, 22, 32, 0.52) 74%, rgba(5, 19, 28, 0.72) 100%);
+}
+
+.obs__mon-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.obs__standby-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding-inline: 12px;
+  border-radius: var(--r-pill);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #dcfaf4;
+  background: rgba(8, 34, 44, 0.64);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  box-shadow: inset 0 1px 0 rgba(236, 255, 252, 0.2);
+}
+
+.obs__standby-pill svg {
+  color: #58f0bc;
+  animation: obsStandbyPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes obsStandbyPulse {
+
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* 2x2 Compact Equal-Height Frosted Glass Monitoring Tiles */
+.obs__mon-body {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+}
+
+.obs__tiles {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 10px;
+}
+
+/* Tinted Spatial Glass — Nested Monitoring Tiles */
+.obs__tile {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  min-height: 68px;
+  border-radius: 14px;
+  background: var(--glass-tinted-bg);
+  -webkit-backdrop-filter: var(--glass-tinted-blur);
+  backdrop-filter: var(--glass-tinted-blur);
+  border: 1px solid var(--glass-tinted-border-side);
+  border-top-color: var(--glass-tinted-border-top);
+  border-bottom-color: var(--glass-tinted-border-bottom);
+  box-shadow: var(--glass-tinted-shadow);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.26s ease;
+}
+
+.obs__tile:hover {
+  transform: translateY(-2px);
+  border-top-color: rgba(255, 255, 255, 0.5);
+  border-bottom-color: rgba(114, 248, 212, 0.4);
+  background:
+    radial-gradient(110% 90% at 16% 0%, rgba(255, 255, 255, 0.22) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(44, 130, 134, 0.2) 52%, rgba(10, 36, 48, 0.36) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 1.5px rgba(98, 242, 204, 0.26),
+    0 16px 30px -14px rgba(2, 10, 18, 0.72);
+}
+
+.obs__tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  color: #5cf2c2;
+  background: rgba(84, 240, 196, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  filter: drop-shadow(0 0 8px rgba(84, 240, 196, 0.28));
+  animation: obsIconBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes obsIconBreathe {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(84, 240, 196, 0);
+    border-color: rgba(94, 234, 212, 0.22);
+  }
+
+  50% {
+    box-shadow: 0 0 14px rgba(84, 240, 196, 0.32);
+    border-color: rgba(114, 248, 212, 0.52);
+  }
+}
+
+.obs__tile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obs__tile-name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f4fbf8;
+}
+
+.obs__tile-metric {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #62e8c0;
+  line-height: 1.3;
+}
+
+.obs__mon-source {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: rgba(196, 228, 222, 0.74);
+  text-align: end;
+}
+
+/* ==========================================================================
+   COLUMN 3 BOTTOM — Environmental Alerts (Active Advisory + Map Action)
+   ========================================================================== */
+.obs__card--alerts {
+  flex: 0 0 auto;
+  padding: 20px 22px 20px;
+  gap: 14px;
+}
+
+.obs__alerts-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.obs__alert-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding-inline: 11px;
+  border-radius: var(--r-pill);
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: #fde8b2;
+  background: rgba(245, 196, 81, 0.12);
+  border: 1px solid rgba(245, 196, 81, 0.34);
+}
+
+.obs__alert-list {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+/* Tinted Spatial Glass — Nested Environmental Alert Row */
+.obs__alert-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--glass-tinted-bg);
+  -webkit-backdrop-filter: var(--glass-tinted-blur);
+  backdrop-filter: var(--glass-tinted-blur);
+  border: 1px solid var(--glass-tinted-border-side);
+  border-top-color: var(--glass-tinted-border-top);
+  border-bottom-color: var(--glass-tinted-border-bottom);
+  box-shadow: var(--glass-tinted-shadow);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.26s ease;
+}
+
+.obs__alert-card:hover {
+  transform: translateY(-1px);
+  border-top-color: rgba(255, 255, 255, 0.48);
+  border-bottom-color: rgba(114, 248, 212, 0.38);
+}
+
+.obs__alert-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.obs__alert-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obs__alert-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f4fbf8;
+  line-height: 1.3;
+}
+
+.obs__alert-loc {
+  font-size: 0.74rem;
+  color: rgba(196, 228, 222, 0.78);
+}
+
+.obs__alert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: obsAlertPulse 2.4s ease-in-out infinite;
+}
+
+.obs__alert-dot--amber {
+  background: #f5c451;
+  box-shadow: 0 0 10px rgba(245, 196, 81, 0.75);
+}
+
+@keyframes obsAlertPulse {
+
+  0%,
+  100% {
+    transform: scale(0.86);
+    opacity: 0.68;
+  }
+
+  50% {
+    transform: scale(1.24);
+    opacity: 1;
+  }
+}
+
+.obs__alert-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 13px;
+  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #7ee8d4;
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.34);
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.obs__alert-map-btn:hover {
+  background: rgba(94, 234, 212, 0.2);
+  border-color: rgba(132, 248, 226, 0.65);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ---------- Pause Continuous Animations Off-Screen & Under Reduced Motion ---------- */
+.obs.is-paused .obs__lightray,
+.obs.is-paused .obs__arc-layer,
+.obs.is-paused .obs__rbar,
+.obs.is-paused .obs__matte-num,
+.obs.is-paused .obs__tile-icon,
+.obs.is-paused .obs__stat-flare,
+.obs.is-paused .obs__alert-dot {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .obs__lightray,
+  .obs__arc-layer,
+  .obs__rbar,
+  .obs__matte-num,
+  .obs__tile-icon,
+  .obs__stat-flare,
+  .obs__alert-dot {
+    animation: none !important;
+  }
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1120px) {
+  .obs__bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obs__col-right {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .obs__head-divider {
+    display: none;
+  }
+
+  .obs__bento {
+    grid-template-columns: 1fr;
+  }
+
+  .obs__card--tall {
+    min-height: 490px;
+  }
+
+  .obs__tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .obs__alert-text {
+    white-space: normal;
+  }
+}

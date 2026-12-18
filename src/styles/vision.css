@@ -1,0 +1,304 @@
+/* ==========================================================================
+   Section 08 · Vision in Motion — Typography-Driven Environmental Vision
+   - Zero rectangular container, zero image, zero heavy borders
+   - Centered directly on the continuous global atmospheric gradient (~320px tall)
+   - Scroll-driven word-by-word illumination with oversized glass quotation marks
+   - Minimal inline strategic initiative links with animated underlines
+   ========================================================================== */
+
+.vis {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  scroll-margin-top: 96px;
+  padding-block: clamp(46px, 4.8vw, 68px);
+  overflow: hidden;
+}
+
+/* Subtle Ambient Emerald-Teal Colour Diffusion Behind Typography */
+.vis__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 72% at 50% 48%, rgba(22, 143, 131, 0.24) 0%, rgba(14, 88, 96, 0.1) 46%, transparent 78%),
+    radial-gradient(30% 54% at 32% 44%, rgba(92, 238, 198, 0.1) 0%, transparent 70%),
+    radial-gradient(32% 54% at 68% 56%, rgba(44, 152, 210, 0.1) 0%, transparent 72%);
+}
+
+:root[data-theme='light'] .vis__ambient {
+  background:
+    radial-gradient(48% 70% at 50% 48%, rgba(22, 143, 131, 0.1) 0%, transparent 74%);
+}
+
+.vis__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.vis__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(232, 248, 243, 0.94);
+  background: var(--glass-tinted-bg);
+  -webkit-backdrop-filter: var(--glass-tinted-blur);
+  backdrop-filter: var(--glass-tinted-blur);
+  border: 1px solid var(--glass-tinted-border-side);
+  border-top-color: var(--glass-tinted-border-top);
+  border-bottom-color: var(--glass-tinted-border-bottom);
+  box-shadow: var(--glass-tinted-shadow);
+}
+
+/* Quote Wrapper with Oversized Glass-Depth Quotation Marks */
+.vis__quote-wrap {
+  position: relative;
+  max-width: 860px;
+  padding-inline: clamp(24px, 4vw, 56px);
+}
+
+.vis__qmark {
+  position: absolute;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(4.2rem, 3.2rem + 3vw, 6.6rem);
+  line-height: 0.8;
+  font-weight: 400;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(232, 255, 248, 0.28) 0%,
+    rgba(116, 242, 212, 0.12) 56%,
+    rgba(22, 143, 131, 0.03) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 18px rgba(4, 24, 34, 0.45));
+}
+
+.vis__qmark--open {
+  top: -14px;
+  inset-inline-start: 0;
+}
+
+.vis__qmark--close {
+  bottom: -26px;
+  inset-inline-end: 0;
+}
+
+.vis__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.65vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.028em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+  row-gap: 0.06em;
+}
+
+[dir='rtl'] .vis__quote {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.vis__word {
+  display: inline-block;
+  color: #f4fcf9;
+  will-change: opacity;
+}
+
+.vis__word--accent {
+  background: linear-gradient(100deg, #d4faec 0%, #8cf2d2 45%, #4cd6b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Attribution */
+.vis__attribution {
+  margin: 2px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(202, 238, 228, 0.84);
+}
+
+.vis__attr-rule {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(126, 240, 212, 0.52) 50%, transparent 100%);
+}
+
+/* Minimal Inline Strategic Initiative Links with Animated Underlines */
+.vis__initiatives {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 4px;
+}
+
+.vis__init-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.vis__init-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(132, 238, 214, 0.44);
+}
+
+.vis__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(224, 246, 240, 0.86);
+  text-decoration: none;
+  transition: color 0.24s ease;
+}
+
+.vis__link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7ef2d0 0%, #38c7b0 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir='rtl'] .vis__link::after {
+  transform-origin: right center;
+}
+
+.vis__link:hover,
+.vis__link:focus-visible {
+  color: #ffffff;
+  outline: none;
+}
+
+.vis__link:hover::after,
+.vis__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.vis__link-ico {
+  color: rgba(132, 242, 214, 0.78);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
+}
+
+.vis__link:hover .vis__link-ico,
+.vis__link:focus-visible .vis__link-ico {
+  color: #9bf7da;
+  transform: translate(2px, -2px);
+}
+
+[dir='rtl'] .vis__link-ico {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .vis__link:hover .vis__link-ico,
+[dir='rtl'] .vis__link:focus-visible .vis__link-ico {
+  transform: scaleX(-1) translate(2px, -2px);
+}
+
+/* ---------- Light Theme Adaptation ---------- */
+:root[data-theme='light'] .vis__eyebrow {
+  color: #0b4a42;
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(14, 124, 108, 0.2);
+}
+
+:root[data-theme='light'] .vis__qmark {
+  background: linear-gradient(180deg, rgba(15, 118, 110, 0.24) 0%, rgba(15, 118, 110, 0.04) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: none;
+}
+
+:root[data-theme='light'] .vis__word {
+  color: #0d2830;
+}
+
+:root[data-theme='light'] .vis__word--accent {
+  background: linear-gradient(100deg, #0f766e 0%, #168f83 55%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme='light'] .vis__attribution {
+  color: #365760;
+}
+
+:root[data-theme='light'] .vis__link {
+  color: #16444c;
+}
+
+:root[data-theme='light'] .vis__link:hover {
+  color: #0b262e;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .vis__quote-wrap {
+    padding-inline: 16px;
+  }
+
+  .vis__qmark--open {
+    top: -10px;
+  }
+
+  .vis__qmark--close {
+    bottom: -18px;
+  }
+
+  .vis__init-dot {
+    display: none;
+  }
+
+  .vis__initiatives {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vis__link,
+  .vis__link::after,
+  .vis__link-ico {
+    transition: none !important;
+  }
+}

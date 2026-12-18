@@ -1,0 +1,1 @@
+import{g3 as f,g4 as t}from"./ShadowCastClear.glsl-C_a00JQK.js";function n(u,e){return e.push(u.buffer),{buffer:u.buffer,layout:new t(u.layout)}}function o(u){return new f(u.layout).createView(u.buffer)}export{o as t,n as u};

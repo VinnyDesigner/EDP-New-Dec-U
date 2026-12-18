@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Four-Tone Spatial Aurora & Premium Spatial Glassmorphism System
+   - Strictly scoped to `.edp-below-hero` (Hero composition & Nav untouched)
+   - Four-Colour Palette:
+       1. Midnight Navy   #071827  (Primary continuous foundation)
+       2. Ocean Sapphire  #123D65  (Geospatial depth & cool illumination)
+       3. Emerald Teal    #08665E  (Environmental intelligence identity)
+       4. Forest Jade     #28594B  (Natural atmosphere & organic depth)
+   - 56px Subtle Geospatial Coordinate Grid with radial & vertical fade masking
+   - 3-Tier Translucent Spatial Glass (Crystal / Frosted / Tinted)
+   ========================================================================== */
+
+.edp-below-hero {
+  --edp-navy: #071827;
+  --edp-sapphire: #123d65;
+  --edp-emerald: #08665e;
+  --edp-jade: #28594b;
+  --edp-mint: #9cebd6;
+  --edp-text-primary: #f1f8f7;
+  --edp-text-secondary: #a5c1c5;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: #071827;
+  background-image:
+    radial-gradient(ellipse 52% 11% at 14% 5%, rgba(8, 102, 94, 0.58) 0%, transparent 62%),
+    radial-gradient(ellipse 54% 12% at 86% 16%, rgba(18, 61, 101, 0.72) 0%, transparent 64%),
+    radial-gradient(ellipse 50% 11% at 20% 30%, rgba(40, 89, 75, 0.48) 0%, transparent 60%),
+    radial-gradient(ellipse 56% 12% at 84% 44%, rgba(18, 61, 101, 0.70) 0%, transparent 62%),
+    radial-gradient(ellipse 54% 12% at 18% 58%, rgba(8, 102, 94, 0.52) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 12% at 82% 72%, rgba(40, 89, 75, 0.46) 0%, transparent 60%),
+    radial-gradient(ellipse 54% 12% at 24% 86%, rgba(18, 61, 101, 0.62) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 10% at 78% 96%, rgba(8, 102, 94, 0.34) 0%, transparent 64%);
+  background-repeat: no-repeat;
+}
+
+:root[data-theme='light'] .edp-below-hero {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* ==========================================================================
+   SHARED SPATIAL AURORA DRIFT & 56PX GEOSPATIAL GRID OVERLAY
+   ========================================================================== */
+.edp-atmo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 140px, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 140px, #000 100%);
+}
+
+:root[data-theme='light'] .edp-atmo {
+  display: none;
+}
+
+/* Slow 44s Ambient Four-Tone Aurora Layer (GPU transform/opacity only) */
+.edp-atmo__aurora {
+  position: absolute;
+  inset: -6% -8%;
+  background:
+    radial-gradient(46% 12% at 26% 22%, rgba(8, 102, 94, 0.34) 0%, transparent 68%),
+    radial-gradient(48% 12% at 76% 42%, rgba(18, 61, 101, 0.44) 0%, transparent 68%),
+    radial-gradient(46% 12% at 32% 68%, rgba(40, 89, 75, 0.32) 0%, transparent 68%),
+    radial-gradient(50% 12% at 74% 88%, rgba(8, 102, 94, 0.28) 0%, transparent 70%);
+  filter: blur(48px);
+  will-change: transform, opacity;
+  animation: edpFourToneDrift 44s ease-in-out infinite alternate;
+}
+
+@keyframes edpFourToneDrift {
+  0% {
+    transform: translate3d(-2.5%, -1%, 0) scale(1);
+    opacity: 0.84;
+  }
+
+  50% {
+    transform: translate3d(2.5%, 1.5%, 0) scale(1.04);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-1.5%, 2%, 0) scale(0.98);
+    opacity: 0.88;
+  }
+}
+
+/* 56px Subtle Geospatial Coordinate Grid with Soft Radial & Vertical Masking */
+.edp-atmo__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(156, 235, 214, 0.048) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 235, 214, 0.048) 1px, transparent 1px),
+    radial-gradient(circle at 0 0, rgba(156, 235, 214, 0.14) 1px, transparent 1.5px);
+  background-size: 56px 56px, 56px 56px, 224px 224px;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    radial-gradient(ellipse 88% 78% at 50% 50%, #000 22%, rgba(0, 0, 0, 0.4) 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    radial-gradient(ellipse 88% 78% at 50% 50%, #000 22%, rgba(0, 0, 0, 0.4) 72%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Subtle Topographic Accent Texture */
+.edp-atmo__topo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/topo-contours.svg');
+  background-size: 1480px auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+  opacity: 0.045;
+  mix-blend-mode: screen;
+}
+
+/* ==========================================================================
+   THREE-TIER PREMIUM SPATIAL GLASS MATERIALS
+   ========================================================================== */
+
+/* 1. CRYSTAL GLASS — Featured visualizations & AI components */
+.edp-below-hero .edp-crystal {
+  background: linear-gradient(145deg,
+      rgba(220, 255, 248, 0.14) 0%,
+      rgba(160, 220, 215, 0.048) 45%,
+      rgba(7, 24, 39, 0.24) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(180, 235, 225, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.36);
+  border-bottom-color: rgba(100, 220, 185, 0.22);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.24),
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(100, 220, 185, 0.12);
+}
+
+/* 2. FROSTED GLASS — Primary content cards & environmental statistics */
+.edp-below-hero .edp-frosted {
+  background: linear-gradient(145deg,
+      rgba(220, 255, 248, 0.12) 0%,
+      rgba(160, 220, 215, 0.042) 46%,
+      rgba(7, 24, 39, 0.28) 100%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(180, 235, 225, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.30);
+  border-bottom-color: rgba(100, 220, 185, 0.18);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(100, 220, 185, 0.10);
+}
+
+/* 3. TINTED GLASS — Nested cards, buttons, filters & secondary controls */
+.edp-below-hero .edp-tinted {
+  background: linear-gradient(145deg,
+      rgba(220, 255, 248, 0.085) 0%,
+      rgba(18, 61, 101, 0.18) 50%,
+      rgba(7, 24, 39, 0.36) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(180, 235, 225, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  border-bottom-color: rgba(100, 220, 185, 0.16);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(100, 220, 185, 0.08);
+}
+
+/* Section 1 (Data Lens) — Transparent over Four-Tone Canvas + Luminous Selectors */
+.edp-below-hero .edl {
+  padding-block: clamp(56px, 5.5vw, 86px) clamp(64px, 6vw, 96px);
+}
+
+.edp-below-hero .edl__cat-row {
+  background: linear-gradient(145deg,
+      rgba(220, 255, 248, 0.12) 0%,
+      rgba(160, 220, 215, 0.042) 48%,
+      rgba(7, 24, 39, 0.28) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(180, 235, 225, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.30);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(100, 220, 185, 0.08);
+}
+
+.edp-below-hero .edl__cat-row:hover,
+.edp-below-hero .edl__cat-row.is-preview {
+  transform: translateY(-4px);
+  border-color: rgba(156, 235, 214, 0.36);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.26),
+    0 0 24px rgba(80, 200, 170, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+/* ==========================================================================
+   RESPONSIVE SIMPLIFICATION & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 960px) {
+  .edp-atmo__grid {
+    background-size: 72px 72px, 72px 72px, 288px 288px;
+    opacity: 0.55;
+  }
+
+  .edp-atmo__aurora {
+    filter: blur(32px);
+    animation: none;
+  }
+
+  .edp-below-hero .edp-crystal,
+  .edp-below-hero .edp-frosted,
+  .edp-below-hero .edp-tinted {
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edp-atmo__aurora {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,1 @@
+import{cd as t}from"./ShadowCastClear.glsl-C_a00JQK.js";class a extends t{constructor(e,s){super(e,s,"webmap")}}function n(r){return r!=null&&typeof r=="object"&&"declaredClass"in r&&r.declaredClass==="esri.WebMap"}new a(2,35);export{n as r};

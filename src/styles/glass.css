@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Glass Surface System — four purpose-driven tiers
+   1. Primary      — navigation, immersive previews, prominent panels
+   2. Secondary    — indicators, floating map controls, contextual info
+   3. Interactive  — modifier: hover / selected / expandable states
+   4. Reading      — near-opaque; text-dense content, charts, tables
+   ========================================================================== */
+
+/* Shared anatomy: base fill, hairline border, specular top edge, depth shadow */
+.glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--r-lg);
+}
+.glass::before {
+  /* Hairline border drawn with a gradient so the top-left catches light */
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.04) 60%, rgba(168, 230, 207, 0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.glass::after {
+  /* Specular reflection — a soft band along the top edge */
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 38%);
+  pointer-events: none;
+}
+.glass > * { position: relative; z-index: 2; }
+.glass > .glass__sheen { position: absolute; z-index: 1; }
+
+/* ---------- 1 · Primary ---------- */
+.glass--primary {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 55%),
+    rgba(8, 28, 35, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+          backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -20px 40px -28px rgba(53, 158, 133, 0.1),
+    0 24px 64px -24px rgba(3, 10, 12, 0.55);
+  color: var(--c-on-dark);
+}
+
+/* ---------- 2 · Secondary ---------- */
+.glass--secondary {
+  border-radius: var(--r-md);
+  background: rgba(8, 28, 35, 0.52);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+          backdrop-filter: blur(16px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 16px 40px -18px rgba(3, 10, 12, 0.52);
+  color: var(--c-on-dark);
+}
+.glass--secondary::before {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 40%, rgba(168, 230, 207, 0.1));
+}
+.glass--secondary::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 30%); }
+
+/* Light-context secondary glass (over bright imagery / light sections) */
+.glass--frost {
+  border-radius: var(--r-md);
+  background: rgba(244, 248, 245, 0.62);
+  -webkit-backdrop-filter: blur(var(--glass-blur-2)) saturate(160%);
+          backdrop-filter: blur(var(--glass-blur-2)) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--sh-2);
+  color: var(--c-ink);
+}
+.glass--frost::before {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.3) 40%, rgba(12, 26, 23, 0.08));
+}
+
+/* ---------- 3 · Interactive (modifier) ---------- */
+.glass--interactive {
+  transition:
+    transform var(--d-base) var(--ease-settle),
+    box-shadow var(--d-base) var(--ease-settle),
+    background-color var(--d-base) var(--ease-settle);
+  cursor: pointer;
+}
+.glass--interactive .glass__sheen {
+  /* Pointer-tracked reflection; --mx/--my set by a delegated listener */
+  position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.16), transparent 65%);
+  opacity: 0; transition: opacity var(--d-base) var(--ease-settle);
+}
+.glass--interactive:hover { transform: translateY(-2px); }
+.glass--interactive:hover .glass__sheen { opacity: 1; }
+.glass--interactive:active { transform: translateY(0) scale(0.995); }
+.glass--interactive[aria-selected='true'],
+.glass--interactive[aria-pressed='true'],
+.glass--interactive[aria-expanded='true'] {
+  background-color: rgba(53, 158, 133, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(168, 230, 207, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 28px -14px rgba(3, 10, 12, 0.5);
+}
+
+/* ---------- 4 · Reading surfaces ---------- */
+.surface-reading {
+  position: relative;
+  border-radius: var(--r-md);
+  background: rgba(7, 23, 25, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 232, 226, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -18px rgba(3, 10, 12, 0.45);
+  color: var(--c-on-dark);
+}
+.surface-reading--light {
+  position: relative;
+  border-radius: var(--r-md);
+  background: var(--c-white);
+  box-shadow: inset 0 0 0 1px var(--line-light), var(--sh-1);
+  color: var(--c-ink);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass--primary { background: rgba(10, 30, 32, 0.92); }
+  .glass--secondary { background: rgba(12, 32, 38, 0.95); }
+  .glass--frost { background: rgba(244, 248, 245, 0.97); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass--primary { background: rgba(10, 30, 32, 0.95); }
+  .glass--secondary { background: rgba(12, 32, 38, 0.97); }
+  .glass--frost { background: rgba(244, 248, 245, 0.98); }
+}

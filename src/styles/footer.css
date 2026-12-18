@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Section 08 · Refined Environmental Foundation Footer
+   - Full-bleed deep midnight navy architectural base (ZERO boxy rounded card)
+   - Luminous thin emerald horizon border + subtle topographic contour texture
+   ========================================================================== */
+
+.eftr {
+  position: relative;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 60% 70% at 24% 0%, rgba(18, 61, 101, 0.24) 0%, transparent 66%),
+    radial-gradient(ellipse 56% 70% at 78% 10%, rgba(8, 102, 94, 0.18) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(7, 24, 39, 0.86) 0%, #051320 100%);
+  border-top: 1px solid rgba(180, 235, 225, 0.14);
+  padding-block: clamp(48px, 5vw, 68px) clamp(28px, 3vw, 40px);
+  overflow: hidden;
+}
+
+.eftr::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 12%;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(156, 235, 214, 0.58) 50%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+/* Very-low-opacity blended coastal environmental photography backdrop */
+.eftr::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/images/hero-coast.jpg');
+  background-size: cover;
+  background-position: center 60%;
+  opacity: 0.14;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.08) saturate(0.85);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 38%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 38%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+}
+
+:root[data-theme='light'] .eftr::after {
+  opacity: 0.06;
+}
+
+.eftr__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.eftr__surface {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: clamp(32px, 3.8vw, 48px) clamp(24px, 3.4vw, 44px) clamp(20px, 2.4vw, 26px);
+  background: var(--glass-frosted-bg);
+  -webkit-backdrop-filter: var(--glass-frosted-blur);
+  backdrop-filter: var(--glass-frosted-blur);
+  border: 1px solid var(--glass-frosted-border-side);
+  border-top-color: var(--glass-frosted-border-top);
+  border-bottom-color: var(--glass-frosted-border-bottom);
+  box-shadow: var(--glass-frosted-shadow);
+}
+
+.eftr__surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--glass-specular-static);
+}
+
+.eftr__grid,
+.eftr__bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.eftr__surface::before {
+  display: none !important;
+}
+
+/* Top Layout Grid */
+.eftr__grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.95fr) minmax(0, 3fr);
+  gap: clamp(28px, 4vw, 52px);
+  padding-bottom: clamp(26px, 3vw, 36px);
+  border-bottom: 1px solid rgba(154, 246, 232, 0.12);
+}
+
+/* Branding Column */
+.eftr__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.eftr__logo-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.eftr__logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.eftr__platform {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f0fbf8;
+}
+
+[dir='rtl'] .eftr__platform {
+  font-family: var(--font-arabic);
+}
+
+.eftr__agency {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: rgba(196, 228, 222, 0.76);
+}
+
+/* 4 Enterprise Navigation Columns */
+.eftr__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.eftr__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eftr__col-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #b4f6e2;
+}
+
+[dir='rtl'] .eftr__col-title {
+  font-family: var(--font-arabic);
+}
+
+.eftr__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.eftr__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: rgba(214, 238, 232, 0.8);
+  text-decoration: none;
+  transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eftr__link::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #6be8c4 0%, rgba(107, 232, 196, 0.2) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir='rtl'] .eftr__link::after {
+  transform-origin: right center;
+}
+
+.eftr__link:hover,
+.eftr__link:focus-visible {
+  color: #ffffff;
+  transform: translateX(2px);
+  outline: none;
+}
+
+[dir='rtl'] .eftr__link:hover,
+[dir='rtl'] .eftr__link:focus-visible {
+  transform: translateX(-2px);
+}
+
+.eftr__link:hover::after,
+.eftr__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Bottom Row: Copyright, Attribution & Back to Top */
+.eftr__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-top: 20px;
+}
+
+.eftr__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: rgba(188, 222, 216, 0.7);
+}
+
+.eftr__sep {
+  opacity: 0.5;
+}
+
+.eftr__top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 16px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #e6f9f4;
+  cursor: pointer;
+  background: linear-gradient(145deg, rgba(18, 62, 72, 0.52) 0%, rgba(8, 28, 42, 0.72) 100%);
+  border: 1px solid rgba(154, 246, 232, 0.26);
+  box-shadow: inset 0 1px 0 rgba(242, 255, 252, 0.22);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background 0.24s ease;
+}
+
+.eftr__top-btn:hover,
+.eftr__top-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(164, 248, 234, 0.58);
+  background: linear-gradient(145deg, rgba(24, 84, 94, 0.66) 0%, rgba(10, 40, 56, 0.82) 100%);
+  outline: none;
+}
+
+/* ---------- Light Theme Adaptation ---------- */
+:root[data-theme='light'] .eftr__surface {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 248, 246, 0.8) 100%);
+  border-color: rgba(14, 124, 108, 0.18);
+  box-shadow: 0 20px 44px -26px rgba(8, 36, 44, 0.16);
+}
+
+:root[data-theme='light'] .eftr__grid {
+  border-bottom-color: rgba(14, 124, 108, 0.14);
+}
+
+:root[data-theme='light'] .eftr__platform {
+  color: #0c262e;
+}
+
+:root[data-theme='light'] .eftr__agency,
+:root[data-theme='light'] .eftr__meta {
+  color: #3a5a64;
+}
+
+:root[data-theme='light'] .eftr__col-title {
+  color: #0f766e;
+}
+
+:root[data-theme='light'] .eftr__link {
+  color: #1f424c;
+}
+
+:root[data-theme='light'] .eftr__link:hover {
+  color: #0a2229;
+}
+
+:root[data-theme='light'] .eftr__top-btn {
+  color: #0d363e;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(14, 124, 108, 0.24);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .eftr__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .eftr__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .eftr__cols {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .eftr__sep {
+    display: none;
+  }
+
+  .eftr__top-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .eftr__link,
+  .eftr__link::after,
+  .eftr__top-btn {
+    transition: none !important;
+  }
+}

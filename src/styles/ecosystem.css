@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Section 07 · Environmental Digital Ecosystem — Dual-Direction Liquid Glass Carousel
+   - Row 1: 5 platforms gliding seamlessly Right → Left
+   - Row 2: 4 platforms gliding seamlessly Left → Right
+   - Liquid glass cards with authentic imagery, name, verified URL & external link icon
+   - Individual row pause on hover/focus, manual edge navigation & horizontal fade masks
+   ========================================================================== */
+
+.eco {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  scroll-margin-top: 96px;
+  padding-block: clamp(68px, 7vw, 108px) clamp(84px, 8.5vw, 128px);
+  overflow-x: clip;
+}
+
+/* Pure Four-Tone Atmospheric Aurora Continuation Behind Application Gallery */
+.eco::before {
+  content: '';
+  position: absolute;
+  inset: -60px 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 54% 56% at 20% 48%, rgba(40, 89, 75, 0.34) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 54% at 82% 52%, rgba(18, 61, 101, 0.44) 0%, transparent 74%);
+}
+
+:root[data-theme='light'] .eco::before {
+  display: none;
+}
+
+.eco__inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Centered Editorial Header (Consistent with Sections 02–05) ---------- */
+.eco__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  margin-bottom: 45px;
+}
+
+.eco__head-copy {
+  margin-inline: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.eco__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(232, 248, 243, 0.94);
+  background: linear-gradient(135deg, rgba(16, 52, 60, 0.68) 0%, rgba(10, 32, 42, 0.76) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 255, 252, 0.24),
+    inset 0 0 0 1px rgba(146, 240, 224, 0.3),
+    0 8px 22px -10px rgba(4, 18, 22, 0.7);
+}
+
+.eco__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.35rem + 1.65vw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--c-on-dark);
+}
+
+.eco__title-base {
+  background: linear-gradient(180deg, #ffffff 10%, #d4e8e2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eco__title-accent {
+  background: linear-gradient(100deg, #c6f5e3 0%, var(--c-mint-200) 35%, #5cc3ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[dir='rtl'] .eco__title {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.eco__lead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--c-on-dark-2);
+}
+
+.eco__pause-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding-inline: 14px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(220, 246, 240, 0.9);
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.eco__pause-btn:hover,
+.eco__pause-btn:focus-visible {
+  color: #ffffff;
+  border-color: rgba(156, 235, 214, 0.56);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.eco__pause-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 8px rgba(94, 234, 212, 0.8);
+}
+
+.eco__pause-dot.is-paused {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+
+/* ---------- Dual-Row Carousel Lanes ---------- */
+.eco__lanes {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: min(1680px, 100%);
+  margin-inline: auto;
+}
+
+.eco__row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Subtle horizontal gradient masking at both edges */
+.eco__viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 14px 18px;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
+  mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%);
+}
+
+.eco__viewport:active {
+  cursor: grabbing;
+}
+
+.eco__track {
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  gap: 22px;
+  width: max-content;
+  will-change: transform;
+}
+
+.eco__set {
+  display: flex;
+  flex-direction: row;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+/* ---------- Premium Liquid Glass Platform Card (Frosted Glass Material) ---------- */
+.eco__card {
+  position: relative;
+  width: 368px;
+  height: 214px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--glass-frosted-bg);
+  -webkit-backdrop-filter: var(--glass-frosted-blur);
+  backdrop-filter: var(--glass-frosted-blur);
+  border: 1px solid var(--glass-frosted-border-side);
+  border-top-color: var(--glass-frosted-border-top);
+  border-bottom-color: var(--glass-frosted-border-bottom);
+  box-shadow: var(--glass-frosted-shadow);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.34s ease,
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eco__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--glass-specular-static);
+}
+
+/* Soft liquid-glass refractive sheen sweeping across on hover */
+.eco__card-sheen {
+  position: absolute;
+  inset: -40% -65%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+      transparent 36%,
+      rgba(232, 255, 250, 0.1) 46%,
+      rgba(255, 255, 255, 0.28) 50%,
+      rgba(164, 248, 234, 0.1) 54%,
+      transparent 64%);
+  transform: translateX(-55%) rotate(8deg);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease;
+}
+
+.eco__card:hover,
+.eco__card:focus-visible {
+  transform: translateY(-9px) scale(1.015);
+  border-color: rgba(186, 252, 240, 0.65);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+    0 34px 68px -20px rgba(0, 10, 20, 0.94),
+    0 0 42px -12px color-mix(in srgb, var(--card-accent, #5eead4) 55%, transparent);
+  outline: none;
+}
+
+.eco__card:focus-visible {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+    0 0 0 2px rgba(156, 235, 214, 0.8),
+    0 34px 68px -20px rgba(0, 10, 20, 0.94);
+}
+
+.eco__card:hover .eco__card-sheen,
+.eco__card:focus-visible .eco__card-sheen {
+  opacity: 1;
+  transform: translateX(52%) rotate(8deg);
+}
+
+/* Full-Bleed Edge-to-Edge Environmental Imagery */
+.eco__card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.eco__card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  filter: contrast(1.06) saturate(1.14) brightness(0.92);
+}
+
+.eco__card:hover .eco__card-media img,
+.eco__card:focus-visible .eco__card-media img {
+  transform: scale(1.09);
+  filter: contrast(1.1) saturate(1.2) brightness(0.98);
+}
+
+.eco__card-media-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 24%),
+    linear-gradient(0deg, rgba(4, 17, 28, 0.72) 0%, rgba(4, 17, 28, 0.18) 54%, transparent 100%);
+}
+
+/* Floating Frosted Glass Dock Hovering Inside the Landscape Window */
+.eco__card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: var(--glass-tinted-bg);
+  -webkit-backdrop-filter: var(--glass-tinted-blur);
+  backdrop-filter: var(--glass-tinted-blur);
+  border: 1px solid var(--glass-tinted-border-side);
+  border-top-color: var(--glass-tinted-border-top);
+  border-bottom-color: var(--glass-tinted-border-bottom);
+  box-shadow: var(--glass-tinted-shadow);
+}
+
+.eco__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eco__card-meta {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.eco__card-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: rgba(186, 218, 222, 0.84);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.36rem;
+}
+
+:root[data-theme='light'] .eco__card-desc {
+  color: #3a5a64;
+}
+
+.eco__card-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f3fcf9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[dir='rtl'] .eco__card-name {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+.eco__card-url {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(164, 236, 220, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.25s ease;
+}
+
+.eco__card:hover .eco__card-url,
+.eco__card:focus-visible .eco__card-url {
+  color: #b8fae8;
+}
+
+.eco__card-ext {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(226, 252, 246, 0.9);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 62, 72, 0.45) 100%);
+  border: 1px solid rgba(168, 246, 232, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 14px -8px rgba(2, 12, 20, 0.75);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.eco__card:hover .eco__card-ext,
+.eco__card:focus-visible .eco__card-ext {
+  transform: translate(2px, -2px);
+  color: #052624;
+  background: linear-gradient(135deg, #aef6df 0%, #5eead4 100%);
+  border-color: rgba(214, 255, 244, 0.85);
+}
+
+[dir='rtl'] .eco__card-ext svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .eco__card:hover .eco__card-ext,
+[dir='rtl'] .eco__card:focus-visible .eco__card-ext {
+  transform: translate(-2px, -2px);
+}
+
+/* ---------- Manual Edge Navigation Controls ---------- */
+.eco__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ebfaf5;
+  cursor: pointer;
+  background: linear-gradient(145deg, rgba(16, 56, 66, 0.72) 0%, rgba(7, 26, 38, 0.86) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(164, 246, 232, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 255, 253, 0.36),
+    0 12px 26px -10px rgba(2, 12, 22, 0.85);
+  opacity: 0.84;
+  transition:
+    opacity 0.25s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.eco__nav--prev {
+  left: clamp(12px, 2vw, 28px);
+}
+
+.eco__nav--next {
+  right: clamp(12px, 2vw, 28px);
+}
+
+.eco__nav:hover,
+.eco__nav:focus-visible {
+  opacity: 1;
+  border-color: rgba(168, 250, 236, 0.7);
+  background: linear-gradient(145deg, rgba(24, 88, 96, 0.82) 0%, rgba(10, 40, 56, 0.92) 100%);
+  transform: translateY(-50%) scale(1.06);
+  outline: none;
+}
+
+.eco__nav:focus-visible {
+  box-shadow:
+    inset 0 1px 0 rgba(246, 255, 253, 0.42),
+    0 0 0 2px rgba(132, 248, 224, 0.78),
+    0 12px 26px -10px rgba(2, 12, 22, 0.85);
+}
+
+/* ---------- Light Theme Adaptation ---------- */
+:root[data-theme='light'] .eco__eyebrow {
+  color: #0b4a42;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(14, 124, 108, 0.22),
+    0 8px 20px -12px rgba(8, 42, 46, 0.16);
+}
+
+:root[data-theme='light'] .eco__title-base {
+  background: linear-gradient(180deg, #0b242c 0%, #15404b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme='light'] .eco__title-accent {
+  background: linear-gradient(100deg, #0f766e 0%, #168f83 55%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme='light'] .eco__lead {
+  color: #36525c;
+}
+
+:root[data-theme='light'] .eco__card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(236, 248, 246, 0.72) 100%);
+  border-color: rgba(14, 124, 108, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 16px 34px -22px rgba(8, 36, 44, 0.22);
+}
+
+:root[data-theme='light'] .eco__card-name {
+  color: #0c262e;
+}
+
+:root[data-theme='light'] .eco__card-url {
+  color: #0f766e;
+}
+
+:root[data-theme='light'] .eco__card-ext {
+  color: #0f5c54;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(14, 124, 108, 0.24);
+}
+
+:root[data-theme='light'] .eco__nav {
+  color: #0b3a3e;
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(14, 124, 108, 0.24);
+  box-shadow: 0 10px 24px -12px rgba(8, 36, 44, 0.22);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  .eco__card,
+  .eco__card-media img,
+  .eco__card-sheen,
+  .eco__card-ext,
+  .eco__nav {
+    transition: none !important;
+  }
+
+  .eco__card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Tablet & Mobile Responsive ---------- */
+@media (max-width: 960px) {
+  .eco__lanes {
+    gap: 18px;
+  }
+
+  .eco__track,
+  .eco__set {
+    gap: 18px;
+  }
+
+  .eco__card {
+    width: 312px;
+    height: 196px;
+    padding: 9px;
+    border-radius: 20px;
+  }
+
+  .eco__card-media {
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .eco__viewport {
+    -webkit-mask-image: linear-gradient(90deg,
+        transparent 0%,
+        #000 5%,
+        #000 95%,
+        transparent 100%);
+    mask-image: linear-gradient(90deg,
+        transparent 0%,
+        #000 5%,
+        #000 95%,
+        transparent 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .eco__card {
+    width: 276px;
+    height: 184px;
+  }
+
+  .eco__card-media {
+    height: 100%;
+  }
+
+  .eco__card-name {
+    font-size: 0.94rem;
+  }
+
+  .eco__nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .eco__nav--prev {
+    left: 8px;
+  }
+
+  .eco__nav--next {
+    right: 8px;
+  }
+}

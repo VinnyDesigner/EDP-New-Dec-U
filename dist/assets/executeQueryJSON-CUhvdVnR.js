@@ -1,0 +1,1 @@
+import{bk as c,bl as e}from"./ShadowCastClear.glsl-C_a00JQK.js";import{y as s}from"./query-Chbhgt7C.js";import{g as p}from"./FeatureSet-Cy85u-ZK.js";async function w(r,o,t,a){const n=await u(r,o,t,a);return p.fromJSON(n)}async function u(r,o,t,a){const n=c(r),i={...t},f=e.from(o),{data:m}=await s(n,f,f.sourceSpatialReference,i,a);return m}export{u as a,w as s};

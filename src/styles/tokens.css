@@ -1,0 +1,173 @@
+/* ==========================================================================
+   EDP Phase II — Design Tokens
+   "Environmental Glass Intelligence"
+   All values are custom properties so they can be themed / brand-adjusted
+   once approved EAD brand guidelines are applied.
+   ========================================================================== */
+
+:root {
+  /* ---------- Core palette (green-blue-black atmospheric direction) ---------- */
+  --c-deep-obsidian: #040a11;
+  /* Deep Midnight Black */
+  --c-deep-ocean: #071929;
+  /* Deep Ocean Blue */
+  --c-forest-teal: #0e3d3a;
+  /* Forest Teal */
+  --c-forest-900: #082a23;
+  /* Deep Forest */
+  --c-emerald: #26917b;
+  /* Emerald Green */
+  --c-atmos-blue: #1f7a96;
+  /* Atmospheric Ocean Blue */
+  --c-muted-sage: #829e68;
+  /* Muted Sage */
+
+  --c-forest-700: #163f36;
+  /* Environmental Green */
+  --c-teal-500: #168875;
+  /* Emerald Teal */
+  --c-mint-200: #a8e6cf;
+  /* Soft Mint */
+  --c-obsidian: #071719;
+  /* Alias to Deep Obsidian */
+  --c-ocean-800: #081c23;
+  /* Alias to Deep Ocean */
+  --c-natural: #f4f8f5;
+  /* Soft / Natural White */
+  --c-white: #ffffff;
+  /* Pure White */
+
+  /* ---------- Extended supporting palette ---------- */
+  --c-forest-950: #04170f;
+  --c-teal-600: #0f6e5f;
+  --c-teal-300: #5cc3ab;
+  --c-mint-100: #d6f3e7;
+  --c-ocean-900: #061419;
+  --c-ocean-600: #1c4250;
+  --c-sand-300: #d9c7a3;
+  /* warm counterpoint */
+  --c-sand-100: #efe8da;
+  --c-mist: #e7efeb;
+  --c-ink: #0c1a17;
+  --c-ink-2: #3d504b;
+  --c-ink-3: #5f716c;
+  --c-on-dark: #f4f8f5;
+  --c-on-dark-2: rgba(214, 232, 226, 0.8);
+  --c-on-dark-3: rgba(188, 214, 206, 0.64);
+
+  /* ---------- Data visualisation (colour-blind aware sequence) ---------- */
+  --data-1: #a8e6cf;
+  /* mint */
+  --data-2: #168875;
+  /* teal */
+  --data-3: #5aa9c9;
+  /* gulf blue */
+  --data-4: #d9b26a;
+  /* sand */
+  --data-5: #d4735a;
+  /* coral — reserved for exceedances */
+  --data-grid-dark: rgba(244, 248, 245, 0.08);
+  --data-grid-light: rgba(12, 26, 23, 0.08);
+
+  /* ---------- Lines ---------- */
+  --line-dark: rgba(244, 248, 245, 0.12);
+  --line-dark-strong: rgba(244, 248, 245, 0.22);
+  --line-light: rgba(12, 26, 23, 0.1);
+  --line-light-strong: rgba(12, 26, 23, 0.18);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-text: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, sans-serif;
+
+  --fs-display: clamp(3rem, 1.4rem + 6vw, 7.5rem);
+  --fs-h1: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
+  --fs-h2: clamp(2rem, 1.35rem + 2.3vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  --fs-h4: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-meta: 0.75rem;
+
+  --lh-tight: 0.98;
+  --lh-heading: 1.08;
+  --lh-body: 1.6;
+
+  --tr-display: -0.045em;
+  --tr-heading: -0.03em;
+  --tr-meta: 0.02em;
+
+  /* ---------- Spacing (4pt base) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 176px;
+  --section-y: clamp(88px, 11vw, 176px);
+  --gutter: clamp(20px, 4vw, 56px);
+  --content-max: 1360px;
+
+  /* ---------- Radii — "nature is framed, technology floats" ----------
+     Imagery keeps near-square editorial corners; glass floats softly. */
+  --r-frame: 3px;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* ---------- Directional shadows (key light top-left) ---------- */
+  --sh-1: 0 1px 2px rgba(8, 15, 18, 0.06), 0 4px 12px -6px rgba(8, 15, 18, 0.1);
+  --sh-2: 0 2px 4px rgba(8, 15, 18, 0.04), 0 18px 40px -18px rgba(8, 15, 18, 0.22);
+  --sh-3: 0 30px 80px -28px rgba(4, 10, 12, 0.6), 0 8px 24px -12px rgba(4, 10, 12, 0.35);
+  --sh-float: 12px 28px 60px -24px rgba(2, 8, 10, 0.65);
+
+  /* ---------- Glass parameters ---------- */
+  --glass-blur-1: 28px;
+  --glass-blur-2: 16px;
+  --glass-blur-3: 10px;
+  --glass-sat: 150%;
+
+  /* ---------- Motion ---------- */
+  --d-instant: 120ms;
+  --d-quick: 200ms;
+  --d-base: 360ms;
+  --d-slow: 640ms;
+  --d-scenic: 1200ms;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  /* entrances, panels */
+  --ease-drift: cubic-bezier(0.65, 0, 0.35, 1);
+  /* ambient, crossfades */
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  /* feedback */
+
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 2px var(--c-obsidian), 0 0 0 4px var(--c-mint-200);
+  --focus-ring-light: 0 0 0 2px var(--c-white), 0 0 0 4px var(--c-teal-600);
+
+  /* ---------- Layers ---------- */
+  --z-map-ui: 10;
+  --z-header: 50;
+  --z-dock: 60;
+}
+
+:root[data-motion='reduced'] {
+  --d-base: 1ms;
+  --d-slow: 1ms;
+  --d-scenic: 1ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-base: 1ms;
+    --d-slow: 1ms;
+    --d-scenic: 1ms;
+  }
+}
