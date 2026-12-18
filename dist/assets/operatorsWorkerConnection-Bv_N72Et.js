@@ -1,1 +1,0 @@
-import{i2 as n}from"./ShadowCastClear.glsl-C_a00JQK.js";let t,o,a=!1;function i(){return t??(t=n("arcadeGeometryOperatorsWorker").then(e=>{o=e,a=!0,t=void 0}))}async function p(e,r){return a?o.apply("invokeGeometryOp",[e,r]):(await i(),p(e,r))}export{p as a};

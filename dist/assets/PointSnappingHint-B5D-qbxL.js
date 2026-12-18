@@ -1,1 +1,0 @@
-import{eO as e}from"./ShadowCastClear.glsl-C_a00JQK.js";import{s as i}from"./euclideanLengthMeasurementUtils-DmefqFFV.js";class s extends i{constructor(t,o,r){super(o,r),this.point=t}equals(t){return t instanceof s&&e(this.point,t.point)}}export{s as n};
